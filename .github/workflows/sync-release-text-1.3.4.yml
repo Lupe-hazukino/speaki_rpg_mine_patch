@@ -1,0 +1,48 @@
+name: Align SpeakiCraft 1.3.4 release text
+on:
+  push:
+    branches: [release/1.3.4-delivery]
+    paths: [.github/workflows/sync-release-text-1.3.4.yml]
+permissions:
+  contents: write
+jobs:
+  update-release-text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Update published release titles and descriptions
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from urllib.request import Request, urlopen
+
+          base = "https://api.github.com/repos/Lupe-hazukino/speaki_rpg_mine_patch/releases/"
+          records = json.loads(r'''[{"id":469992455,"tag":"v1.3.4","title":"Speaki_rpg_mine_patch 1.3.4","previous":"Speaki_rpg_mine_patch 1.3.4","body":"2026/12/05のアップデートに対応\r\nこちらは、Chrome版です。\r\n1.3.1以前の場合、再ダウンロードを行うと対応できます。\r\n\r\n以前少し案内しましたが、鉱山に変更がなく、パッチに大きな変更がない場合、再ダウンロード無しでも、拡張機能の再読み込みで適用できます。。。","digest":"sha256:05a81412baedc95cfc8314fe3cbc085c4ce5fdd75c31d74215fbd70f09b4ce2a"},{"id":469992472,"tag":"v1.3.4-Plus","title":"スピキクラフトMOD 1.3.4-Plus","previous":"1.3.4-Plus","body":"2026/12/05のアップデートに対応\r\nこちらは、SpeakiMod+対応版です。\r\n既に1.3.2-Plus以降の方は再ダウンロードは不必要です。(自動更新)","digest":"sha256:1da7b1d490632a595188bc583c1d99b6124affecc3a13d8a0ae4260e2e2bb04e"}]''')
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json",
+                     "Content-Type": "application/json",
+                     "X-GitHub-Api-Version": "2022-11-28",
+                     "User-Agent": "SpeakiCraft-release"}
+          def request(method, url, fields=None):
+              payload = None if fields is None else json.dumps(fields).encode()
+              with urlopen(Request(url, data=payload, headers=headers, method=method), timeout=30) as response:
+                  return json.load(response)
+
+          for row in records:
+              url = base + str(row["id"])
+              old = request("GET", url)
+              assert old["tag_name"] == row["tag"] and not old["draft"]
+              assert any(asset["digest"] == row["digest"] for asset in old["assets"])
+              if old["name"] == row["title"] and old["body"] == row["body"]:
+                  continue
+              assert old["name"] == row["previous"] and not old["body"], "Release text changed since review"
+              result = request("PATCH", url, {"name": row["title"], "body": row["body"]})
+              assert result["name"] == row["title"] and result["body"] == row["body"]
+              assert result["assets"] == old["assets"] or [
+                  (a["id"], a["size"], a["digest"]) for a in result["assets"]
+              ] == [(a["id"], a["size"], a["digest"]) for a in old["assets"]]
+              print(row["tag"] + " release text verified")
+          PY

@@ -4,12 +4,17 @@
   const localAnimations=new WeakMap(),localViews=new WeakMap();
   const nativeReady=new Promise(resolve=>{resolveAPI=resolve});
   // Hide only identified hand props on mining display models, never the town model.
-  function hideSkinHandProps(root){
+  function hideSkinHandProps(root, plusCamera=false){
     root?.traverse(object=>{
-      if(object.userData?.spkmodSkinHandProp===true)object.visible=false;
+      if(object.isBone)return;
+      const data=object.userData;
+      if(data?.spkmodSkinHandProp===true||plusCamera&&(
+        data?.tunableWeapon===true||data?.lunchPropHolder===true||
+        data?.spkmodCookingProp===true||object.name==='speakov-weapon'
+      ))object.visible=false;
     });
   }
-  globalThis.__MINING_LOCAL_HIDE_SKIN_HAND_PROPS__=hideSkinHandProps;
+  globalThis.__MINING_LOCAL_HIDE_SKIN_HAND_PROPS__=root=>hideSkinHandProps(root,true);
   function ownModel(){
     return ownWorld?.localAvatarPose?.children.find(child=>child.userData.skinAvatarRoot)||ownWorld?.localAvatar?.root||null;
   }

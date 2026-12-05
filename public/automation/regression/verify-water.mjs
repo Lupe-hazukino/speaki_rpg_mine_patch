@@ -3,9 +3,9 @@ import path from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import * as nativeThree from '../../research/three.core-CxShBFoc.js';
+import * as nativeThree from '../../research/three.core-DfIKOZdP.js';
 import '../extension/three-exports.js';
-const T=globalThis.__MINING_LOCAL_THREE_EXPORTS__(nativeThree,new URL('../../research/three.core-CxShBFoc.js',import.meta.url));
+const T=globalThis.__MINING_LOCAL_THREE_EXPORTS__(nativeThree,new URL('../../research/three.core-DfIKOZdP.js',import.meta.url));
 import {waterCells,voxelWater} from './voxel-water.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');

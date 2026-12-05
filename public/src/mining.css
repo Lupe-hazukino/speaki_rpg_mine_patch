@@ -1,5 +1,7 @@
 :host{--mc-scale:1;--mc-font:"Yu Gothic UI","Meiryo",sans-serif}
 .mhud{font-family:var(--mc-font)!important;font-size:16px!important;color:#fff!important;text-shadow:2px 2px #3f3f3f}
+.mhud[data-mining-photo-stage] .topBar,
+.mhud[data-mining-photo-stage="2"] .hotbar{display:none!important}
 .mhud .btn,.mhud input,.mhud select,.mhud .slot,.mhud .oreChip,.mhud .addChip{font-family:var(--mc-font)!important}
 .mhud .btn{border:2px solid #000!important;border-radius:0!important;color:#fff!important;background:#999 none center/100% 100%!important;box-shadow:none!important;text-shadow:2px 2px #3f3f3f!important;font-weight:400!important;min-height:34px;padding:5px 10px!important}
 .mhud .btn:hover:not(:disabled){background-image:none!important;color:#ffffa0!important}
@@ -42,6 +44,12 @@
 .mhud .mcPaperDoll[hidden]{display:none}
 @media(max-width:800px){.mhud .mcPaperDoll{width:56px;height:84px;left:calc(100% + 5px)}}
 .mhud .mcModOpen{position:absolute;top:var(--m-top,12px);left:var(--m-left,12px);z-index:10;pointer-events:auto;font-size:13px!important}
+:host([data-mining-local-settings="embedded"]) .mhud .topLeft{top:var(--m-top,12px)!important}
+:host([data-mining-local-settings="embedded"]) .panelSettings{box-sizing:border-box;max-height:calc(100% - 24px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+.mcModEmbedded{box-sizing:border-box;min-width:0;margin-top:16px;padding-top:16px;border-top:1px solid #ffffff40;pointer-events:auto;text-shadow:none}
+.mcModEmbedded .mcModTitle{font-size:18px;text-align:left;margin:0 0 16px}
+.mcModEmbedded .mcModHint,.mcModEmbedded .mcModViewHint{color:inherit;opacity:.85}
+.mcModEmbedded .mcModSunChoice{color:#303030}
 .mcModUi{position:absolute;inset:0;z-index:2147483000;pointer-events:none;font-family:var(--mc-font);color:#fff;font-size:16px}
 .mcModOverlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;background:#0008;padding:16px;box-sizing:border-box}
 .mcModOverlay[hidden]{display:none!important}

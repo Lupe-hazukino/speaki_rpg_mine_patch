@@ -19,15 +19,24 @@ for(const locale of ['ja','ko','en','zh-CN','zh-TW'])assert.equal(vm.runInNewCon
 const declarations=new Map(ast.body.flatMap(n=>n.declarations||[]).map(n=>[n.id.name,n.init]));
 const kinds=declarations.get(profile.names.LH).elements.filter(n=>n.type==='Literal').map(n=>n.value);assert.ok(kinds.includes(31)&&kinds.includes(34));
 const tile=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===profile.names.YH);
-// The native item-to-tile function keeps the newly added item branch.
-assert.ok(source.slice(tile.start,tile.end).includes('===34?'),'New native item must retain its tile mapping');
+// The leaf item keeps its native tile when the dispatch changes form.
+function hasLeafTile(node) {
+  if (!node || typeof node !== 'object') return false;
+  if (Array.isArray(node)) return node.some(hasLeafTile);
+  const {test, consequent} = node;
+  const result = consequent?.type === 'ReturnStatement' ? consequent.argument : consequent;
+  if (test?.operator === '===' && test.left.name === tile.params[0].name &&
+      test.right.value === 34 && result?.property?.name === 'LEAVES') return true;
+  return Object.values(node).some(hasLeafTile);
+}
+assert.ok(hasLeafTile(tile.body),'Native leaf item must retain its tile mapping');
 const physics=declarations.get(profile.names.pAe),input=declarations.get(profile.names.VAe),mine=declarations.get(profile.names.sLe);
 for(const [node,methods]of [[physics,['stepPhysics','setTorchRadius','rebuild']],[input,['sampleMove','onKeyDown','setHudHidden']],[mine,['frame','tryPlace','applyAnimState','applyPlayerSpawn','animationControllerOf','updateCaveMix','restoreHud']]])for(const method of methods)assert.ok(node.body.body.some(n=>n.key?.name===method),method);
 // Load native modules without downloading models or connecting to the game.
 // Export names can change while the entry point still exposes valid bindings.
 const assets=await import(new URL('research/'+profile.avatarAssets,root));
 await import('../extension/three-exports.js');
-const threeURL=new URL('research/three.core-CxShBFoc.js',root);
+const threeURL=new URL('research/three.core-DfIKOZdP.js',root);
 const T=globalThis.__MINING_LOCAL_THREE_EXPORTS__(await import(threeURL),threeURL);
 const names=profile.avatarAssetExports;
 assert.equal(assets[names.defaultExpression],'open_smile');

@@ -36,7 +36,7 @@
   if (!resources || document.documentElement?.hasAttribute("data-mining-local-loaded")) return;
   const hotbarControls = hotbarFactory?.(resources);
   const inventory = inventoryFactory?.(resources,hotbarControls);
-  const report = {version:"1.3.2",edition:"native-distribution",locale:i18n.locale,hook:"waiting",roots:0,nameMode:"mining",appearance:"native-world-quarter-icons",settingsOpen:false,perspective:t('perspective0'),errors:[]};
+  const report = {version:"1.3.4",edition:"native-distribution",locale:i18n.locale,hook:"waiting",roots:0,nameMode:"mining",appearance:"native-world-quarter-icons",settingsOpen:false,perspective:t('perspective0'),errors:[]};
   const itemIcons=iconsFactory?.(status=>{report.itemIcons=status;publish()});
   const shopCompass=compassFactory?.();
   function publish() {

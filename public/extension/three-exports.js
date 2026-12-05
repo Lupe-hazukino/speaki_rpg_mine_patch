@@ -6,8 +6,11 @@
     Yn:'Jn', _:'g', a:'a', cn:'sn', cr:'sr', g:'h', h:'m', i:'i', m:'p',
     mr:'pr', nn:'tn', r:'r', sr:'or', tn:'en', tt:'et', v:'_', x:'b'
   };
+  const december5 = {...november28, Ir:'Lr', Lr:'Rr', Rr:'zr', Vr:'Hr'};
+  const profiles = new Map([['three.core-CxShBFoc.js', november28], ['three.core-DfIKOZdP.js', december5]]);
   globalThis.__MINING_LOCAL_THREE_EXPORTS__ = (source, url) => {
-    if (!new URL(url).pathname.endsWith('/three.core-CxShBFoc.js')) return source;
-    return Object.fromEntries(Object.entries(november28).map(([name, key]) => [name, source[key]]));
+    const profile = profiles.get(new URL(url).pathname.split('/').at(-1));
+    if (!profile) return source;
+    return Object.fromEntries(Object.entries(profile).map(([name, key]) => [name, source[key]]));
   };
 })();

@@ -36,7 +36,7 @@
   if (!resources || document.documentElement?.hasAttribute("data-mining-local-loaded")) return;
   const hotbarControls = hotbarFactory?.(resources);
   const inventory = inventoryFactory?.(resources,hotbarControls);
-  const report = {version:"1.3.4",edition:"native-distribution",locale:i18n.locale,hook:"waiting",roots:0,nameMode:"mining",appearance:"native-world-quarter-icons",settingsOpen:false,perspective:t('perspective0'),errors:[]};
+  const report = {version:"1.3.5",edition:"native-distribution",locale:i18n.locale,hook:"waiting",roots:0,nameMode:"mining",appearance:"native-world-quarter-icons",settingsOpen:false,perspective:t('perspective0'),errors:[]};
   const itemIcons=iconsFactory?.(status=>{report.itemIcons=status;publish()});
   const shopCompass=compassFactory?.();
   function publish() {
@@ -274,7 +274,7 @@
       report.settingsOpen = false;
     }
     let style = root.querySelector("style[data-mining-local]");
-    if (!style) { style = document.createElement("style"); style.dataset.miningLocal = "true"; style.textContent = css; root.append(style); }
+    if (!style) { style = document.createElement("style"); style.dataset.miningLocal = "true"; style.textContent = css + (hostAdapter?.photoModeCSS || ""); root.append(style); }
     const state = { hud, tier: 1, photoStage: 0, queued: false, observer: null, nameTexts: new WeakMap(), nameAttributes: new WeakMap() };
     const buildButton=hud.querySelector('.addChip');
     if(buildButton){text(buildButton,'buildOpen',{},'title','ui.mining.build.openLabel');text(buildButton,'buildOpen',{},'aria-label','ui.mining.build.openLabel')}
@@ -306,7 +306,7 @@
     const tier=globalThis.__MINING_LOCAL_NATIVE_API__?.tierFromColor(head?.color?.getHex())||ui.tier||1;
     ui.tier=tier;
     cameraViews.setViewmodelSource(root,{rig,ambient:scene.children.find(o=>o.isAmbientLight),tier});
-    if(perspective!==0||inputControls?.hudHidden||ui.photoStage===2){
+    if(perspective!==0||inputControls?.hudHidden||ui.photoStage===2||hostAdapter?.photoHandHidden){
       const saved=[];
       for(const object of scene.children)if(object.isGroup||object.isMesh){saved.push([object,object.visible]);object.visible=false}
       renderMasks.set(scene,saved);

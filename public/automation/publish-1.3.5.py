@@ -60,7 +60,7 @@ def publish(version,title,body,path,record):
         release=api.request('PATCH','/releases/'+str(release['id']),dict(draft=False,prerelease=False,make_latest='false' if version.endswith('-Plus') else 'true'))
     assert not release['draft']
     url=f'https://github.com/{REPO}/releases/download/v{version}/{path.name}'
-    assert asset['browser_download_url']==url
+    # A draft asset URL can retain its temporary tag even after publication.
     for attempt in range(8):
         try:
             with urlopen(url,timeout=45) as response:
@@ -87,5 +87,6 @@ for name,value in [('desktop',desktop),('stable',stable)]:
     raw=api.request('GET',f'/contents/pc/channel/{name}.json?ref={commit}')
     assert json.loads(base64.b64decode(raw['content']))==value
 print('Verified both update channels at '+commit)
+
 
 

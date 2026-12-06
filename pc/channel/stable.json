@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "protocol": 1,
-  "desktopRevision": 8,
-  "version": "1.3.4-Plus",
-  "url": "https://raw.githubusercontent.com/Lupe-hazukino/speaki_rpg_mine_patch/18f5e4a542976f1e80b7ea93c26507966a1706d4/pc/releases/1.3.4-Plus.mjs",
-  "sha256": "721279f0454ac09fb0138dd6a29f4b0c723d6049cd43dea77f4e585ea785f1dd",
-  "bytes": 304430
+  "desktopRevision": 9,
+  "version": "1.3.5-Plus",
+  "url": "https://raw.githubusercontent.com/Lupe-hazukino/speaki_rpg_mine_patch/c636ce328cfc3b2674e6fe41e85b92d4e21a4b55/pc/releases/1.3.5-Plus.mjs",
+  "sha256": "bbd2f5cfb40fbbd59cb168ddfb528af256ace41388469cecd166fa9d5ed45455",
+  "bytes": 307888
 }

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import * as native from '../../work/evidence/current/current-native.mjs';
-import * as nativeThree from '../../research/three.core-DfIKOZdP.js';
+import * as nativeThree from '../../research/three.core-D9G7Vk8Z.js';
 import '../extension/three-exports.js';
-const T=globalThis.__MINING_LOCAL_THREE_EXPORTS__(nativeThree,new URL('../../research/three.core-DfIKOZdP.js',import.meta.url));
+const T=globalThis.__MINING_LOCAL_THREE_EXPORTS__(nativeThree,new URL('../../research/three.core-D9G7Vk8Z.js',import.meta.url));
 
 const window = new EventTarget(),document = new EventTarget();
 document.activeElement=null;document.hidden=false;

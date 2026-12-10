@@ -36,7 +36,7 @@ for(const [node,methods]of [[physics,['stepPhysics','setTorchRadius','rebuild']]
 // Export names can change while the entry point still exposes valid bindings.
 const assets=await import(new URL('research/'+profile.avatarAssets,root));
 await import('../extension/three-exports.js');
-const threeURL=new URL('research/three.core-DfIKOZdP.js',root);
+const threeURL=new URL('research/three.core-D9G7Vk8Z.js',root);
 const T=globalThis.__MINING_LOCAL_THREE_EXPORTS__(await import(threeURL),threeURL);
 const names=profile.avatarAssetExports;
 assert.equal(assets[names.defaultExpression],'open_smile');

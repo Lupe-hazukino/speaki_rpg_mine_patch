@@ -2,9 +2,9 @@
 // Execute reviewed native mesh construction/culling with a local mesher fixture.
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
 import {parse}from '../../tools/vendor/acorn.mjs';import {analyze}from '../../tools/vendor/eslint-scope.mjs';
-import * as nativeThree from '../../research/three.core-DfIKOZdP.js';
+import * as nativeThree from '../../research/three.core-D9G7Vk8Z.js';
 import '../extension/three-exports.js';
-const T=globalThis.__MINING_LOCAL_THREE_EXPORTS__(nativeThree,new URL('../../research/three.core-DfIKOZdP.js',import.meta.url));import {clientProfiles}from '../extension/client/loader.mjs';
+const T=globalThis.__MINING_LOCAL_THREE_EXPORTS__(nativeThree,new URL('../../research/three.core-D9G7Vk8Z.js',import.meta.url));import {clientProfiles}from '../extension/client/loader.mjs';
 const root=new URL('../../',import.meta.url),profile=clientProfiles[0],source=fs.readFileSync(new URL('research/'+new URL(profile.entryURL).pathname.split('/').at(-1),root),'utf8');
 const ast=parse(source,{ecmaVersion:'latest',sourceType:'module',ranges:true}),declarations=new Map();
 for(const n of ast.body){if(n.type==='FunctionDeclaration')declarations.set(n.id.name,n);for(const d of n.declarations||[])declarations.set(d.id.name,d.init);}

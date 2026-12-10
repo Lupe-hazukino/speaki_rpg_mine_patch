@@ -44,7 +44,10 @@ for name in ('README.txt','pc/README.txt'):
     items[name]=items[name].replace(b'1.3.5-Plus',b'1.3.6-Plus')
 plus=dest/'SpeakiCraft-Plus-1.3.6-Plus-Windows-patch.zip'
 with ZipFile(plus,'w',ZIP_STORED) as out:
-    for name,data in items.items():out.writestr(__import__('zipfile').ZipInfo(name,(2026,12,10,0,0,0)),data)
+    for name, data in items.items():
+        info = __import__('zipfile').ZipInfo(name, (2026, 12, 10, 0, 0, 0))
+        info.create_system = 0
+        out.writestr(info, data)
 desktop_record=dict(schema=1,revision=10,bytes=plus.stat().st_size,sha256=sha(plus.read_bytes()),
                     url='https://github.com/Lupe-hazukino/speaki_rpg_mine_patch/releases/download/v1.3.6-Plus/'+plus.name)
 channel=dest/'pc/channel'

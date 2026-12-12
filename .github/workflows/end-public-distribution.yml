@@ -1,0 +1,102 @@
+name: End public distribution on 2026-12-16 JST
+on:
+  schedule:
+    # Start early to absorb runner delays. Retry after midnight if necessary.
+    - cron: '17 14 15 12 *'
+    - cron: '09 15 15 12 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/end-public-distribution.yml']
+
+permissions: {}
+concurrency:
+  group: end-public-distribution
+  cancel-in-progress: false
+
+jobs:
+  visibility:
+    if: github.repository_id == '1441520179' && github.repository == 'Lupe-hazukino/speaki_rpg_mine_patch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - name: Check configuration and close only on the scheduled date
+        shell: python
+        env:
+          CLOSE_TOKEN: ${{ secrets.MOD_CLOSE_TOKEN }}
+        run: |
+          import datetime as dt
+          import http.client
+          import json
+          import os
+          import time
+
+          repo = "Lupe-hazukino/speaki_rpg_mine_patch"
+          repo_id = 1441520179
+          deadline = dt.datetime.fromisoformat("2026-12-16T00:00:00+09:00").timestamp()
+          event = os.environ["GITHUB_EVENT_NAME"]
+          token = os.environ.get("CLOSE_TOKEN")
+
+          def request(method):
+              conn = http.client.HTTPSConnection("api.github.com", timeout=20)
+              try:
+                  headers = {"User-Agent": "SpeakiCraft-end-distribution",
+                             "Accept": "application/vnd.github+json",
+                             "Authorization": "Bearer " + token}
+                  body = None
+                  if method == "PATCH":
+                      headers["Content-Type"] = "application/json"
+                      body = json.dumps({"private": True})
+                  conn.request(method, "/repos/" + repo, body=body, headers=headers)
+                  res = conn.getresponse()
+                  if res.status != 200:
+                      raise RuntimeError(f"{method} returned HTTP {res.status}")
+                  data = json.load(res)
+                  if data["id"] != repo_id or data["full_name"] != repo:
+                      raise SystemExit("Repository identity mismatch")
+                  return data
+              finally:
+                  conn.close()
+
+          def main():
+              if (os.environ["GITHUB_REPOSITORY"] != repo or
+                  os.environ["GITHUB_REPOSITORY_ID"] != str(repo_id) or
+                  os.environ["GITHUB_REF"] != "refs/heads/main"):
+                  raise SystemExit("Unexpected target")
+              scheduled = event == "schedule"
+              if scheduled and not deadline - 3600 <= time.time() < deadline + 86400:
+                  print("Outside the December 2026 closure window. No changes.")
+                  return
+              if not token:
+                  if event == "push":
+                      print("::warning::Timer installed but not ready. Set MOD_CLOSE_TOKEN.")
+                      return
+                  raise SystemExit("Missing MOD_CLOSE_TOKEN")
+              info = request("GET")
+              if info["private"] is True:
+                  print("Already private.")
+                  return
+              if info.get("permissions", {}).get("admin") is not True:
+                  raise SystemExit("Administrator account required")
+              if not scheduled:
+                  print("Read-only check passed. Write permission is not tested.")
+                  return
+              while (remaining := deadline - time.time()) > 0:
+                  time.sleep(remaining)
+              for attempt in range(3):
+                  if not deadline <= time.time() < deadline + 86400:
+                      raise SystemExit("Outside closure window")
+                  try:
+                      if attempt:
+                          info = request("GET")
+                      if info["private"] is False:
+                          request("PATCH")
+                      if request("GET")["private"] is True:
+                          print("Verified private.")
+                          return
+                  except (OSError, http.client.HTTPException, RuntimeError) as error:
+                      print(type(error).__name__, str(error) if isinstance(error, RuntimeError) else "")
+                  time.sleep(5)
+              raise SystemExit("Could not verify private visibility")
+
+          main()

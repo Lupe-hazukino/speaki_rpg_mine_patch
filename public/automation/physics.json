@@ -1,259 +1,259 @@
 {
-  "normalizedSHA256": "45a342b484446c0f9ffe9d4b7995e4fae2551d463d6dd6efacf7067faa5959ea",
+  "normalizedSHA256": "fac6bac8e15d24a3fb14a5e79ff40a28ff16e11cb081e0782069123750cb1175",
   "parts": [
     {
       "kind": "statement",
-      "index": 3489
+      "index": 3697
     },
     {
       "kind": "statement",
-      "index": 3490
+      "index": 3698
     },
     {
       "kind": "statement",
-      "index": 3491
+      "index": 3699
     },
     {
       "kind": "statement",
-      "index": 3492
+      "index": 3700
     },
     {
       "kind": "statement",
-      "index": 3493
+      "index": 3701
     },
     {
       "kind": "statement",
-      "index": 3494
+      "index": 3702
     },
     {
       "kind": "statement",
-      "index": 3495
+      "index": 3703
     },
     {
       "kind": "statement",
-      "index": 3496
+      "index": 3704
     },
     {
       "kind": "statement",
-      "index": 3497
+      "index": 3705
     },
     {
       "kind": "statement",
-      "index": 3498
+      "index": 3706
     },
     {
       "kind": "statement",
-      "index": 3499
+      "index": 3707
     },
     {
       "kind": "statement",
-      "index": 3500
+      "index": 3708
     },
     {
       "kind": "statement",
-      "index": 3515
+      "index": 3723
     },
     {
       "kind": "statement",
-      "index": 3516
+      "index": 3724
     },
     {
       "kind": "statement",
-      "index": 3517
+      "index": 3725
     },
     {
       "kind": "statement",
-      "index": 3518
+      "index": 3726
     },
     {
       "kind": "statement",
-      "index": 3519
+      "index": 3727
     },
     {
       "kind": "statement",
-      "index": 3520
+      "index": 3728
     },
     {
       "kind": "statement",
-      "index": 3521
+      "index": 3729
     },
     {
       "kind": "statement",
-      "index": 3522
+      "index": 3730
     },
     {
       "kind": "statement",
-      "index": 3523
+      "index": 3731
     },
     {
       "kind": "statement",
-      "index": 3524
+      "index": 3732
     },
     {
       "kind": "statement",
-      "index": 3525
+      "index": 3733
     },
     {
       "kind": "statement",
-      "index": 3526
+      "index": 3734
     },
     {
       "kind": "statement",
-      "index": 3527
+      "index": 3735
     },
     {
       "kind": "statement",
-      "index": 3528
+      "index": 3736
     },
     {
       "kind": "statement",
-      "index": 3649
+      "index": 3857
     },
     {
       "kind": "statement",
-      "index": 3650
+      "index": 3858
     },
     {
       "kind": "statement",
-      "index": 3651
+      "index": 3859
     },
     {
       "kind": "statement",
-      "index": 3652
+      "index": 3860
     },
     {
       "kind": "statement",
-      "index": 3653
+      "index": 3861
     },
     {
       "kind": "statement",
-      "index": 3654
+      "index": 3862
     },
     {
       "kind": "statement",
-      "index": 3655
+      "index": 3863
     },
     {
       "kind": "statement",
-      "index": 3656
+      "index": 3864
     },
     {
       "kind": "statement",
-      "index": 3657
+      "index": 3865
     },
     {
       "kind": "statement",
-      "index": 3658
+      "index": 3866
     },
     {
       "kind": "statement",
-      "index": 3659
+      "index": 3867
     },
     {
       "kind": "statement",
-      "index": 3660
+      "index": 3868
     },
     {
       "kind": "statement",
-      "index": 3661
+      "index": 3869
     },
     {
       "kind": "statement",
-      "index": 3662
+      "index": 3870
     },
     {
       "kind": "statement",
-      "index": 3663
+      "index": 3871
     },
     {
       "kind": "statement",
-      "index": 3664
+      "index": 3872
     },
     {
       "kind": "statement",
-      "index": 3665
+      "index": 3873
     },
     {
       "kind": "statement",
-      "index": 3666
+      "index": 3874
     },
     {
       "kind": "statement",
-      "index": 3667
+      "index": 3875
     },
     {
       "kind": "statement",
-      "index": 3668
+      "index": 3876
     },
     {
       "kind": "statement",
-      "index": 3669
+      "index": 3877
     },
     {
       "kind": "statement",
-      "index": 3670
+      "index": 3878
     },
     {
       "kind": "statement",
-      "index": 3671
+      "index": 3879
     },
     {
       "kind": "statement",
-      "index": 3672
+      "index": 3880
     },
     {
       "kind": "statement",
-      "index": 3673
+      "index": 3881
     },
     {
       "kind": "statement",
-      "index": 3674
+      "index": 3882
     },
     {
       "kind": "statement",
-      "index": 3675
+      "index": 3883
     },
     {
       "kind": "variables",
       "selections": [
         [
-          3710,
+          3918,
           1
         ],
         [
-          3710,
+          3918,
           14
         ],
         [
-          3710,
+          3918,
           15
         ],
         [
-          3710,
+          3918,
           17
         ],
         [
-          3710,
+          3918,
           18
         ],
         [
-          3710,
+          3918,
           19
         ],
         [
-          3710,
+          3918,
           20
         ],
         [
-          3710,
+          3918,
           21
         ],
         [
-          3710,
+          3918,
           22
         ],
         [
-          3710,
+          3918,
           23
         ]
       ]
@@ -263,14 +263,14 @@
     }
   ],
   "exports": {
-    "createBody": 56670,
-    "advance": 56907,
-    "moveY": 56859,
-    "collides": 56835,
-    "unknown": 56821,
-    "fixedStep": 56656,
-    "maxStep": 56657,
-    "CameraClass": 57623,
+    "createBody": 60314,
+    "advance": 60551,
+    "moveY": 60503,
+    "collides": 60479,
+    "unknown": 60465,
+    "fixedStep": 60300,
+    "maxStep": 60301,
+    "CameraClass": 61268,
     "worldStep": "worldStep"
   }
 }

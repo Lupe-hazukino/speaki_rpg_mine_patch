@@ -1,11 +1,7 @@
 name: Publish verified SpeakiCraft Chrome 1.3.7
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/publish-chrome-1.3.7.yml'
-      - 'public/automation/publish-chrome-1.3.7.py'
   workflow_dispatch:
+
 permissions:
   contents: write
   actions: read

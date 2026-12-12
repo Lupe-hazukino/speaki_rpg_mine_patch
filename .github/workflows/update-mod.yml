@@ -1,28 +1,12 @@
 name: MOD compatibility monitor
 
 on:
-  schedule:
-    - cron: '17 * * * *'
-    - cron: '37 3 * * *'
   workflow_dispatch:
     inputs:
       publish:
         description: '検証済みの互換更新を公開する（オフなら検証のみ）'
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/update-mod.yml'
-      - 'public/automation/**'
-      - 'public/extension/**'
-      - 'public/src/**'
-  pull_request:
-    paths:
-      - '.github/workflows/update-mod.yml'
-      - 'public/automation/**'
-      - 'public/extension/**'
-      - 'public/src/**'
 
 permissions:
   contents: read
@@ -58,14 +42,7 @@ jobs:
         run: python3 public/automation/observations.py
       - name: Detect and classify game update
         id: detect
-        env:
-          FULL_CHECK: ${{ github.event_name != 'schedule' || github.event.schedule == '37 3 * * *' }}
-        run: |
-          if [ "$FULL_CHECK" = true ]; then
-            node public/automation/check.mjs --full
-          else
-            node public/automation/check.mjs
-          fi
+        run: node public/automation/check.mjs --full
       - name: Validate native bindings and MOD behavior
         if: steps.detect.outputs.full == 'true'
         run: |
@@ -108,5 +85,5 @@ jobs:
       - name: Publish validated update or record review
         env:
           GH_TOKEN: ${{ github.token }}
-          PUBLISH_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' && inputs.publish }}
+          PUBLISH_ENABLED: ${{ inputs.publish }}
         run: python3 public/automation/publish.py
